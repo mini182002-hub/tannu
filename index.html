@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm inside your heart</title>
+
+  <!-- Link Preview Tags for WhatsApp / Messages -->
+  <meta property="og:title" content="I'm inside your heart." />
+  <meta property="og:description" content="Tap here to see me. ❤️" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f7c8d0" />
+
+  <!-- Cute, warm typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff0f3 0%, #ffd6de 50%, #f9bec7 100%);
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      position: relative;
+      color: #6b2737;
+    }
+
+    /* Soft floating background hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(214, 51, 86, 0.16);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main centered card */
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.2rem);
+      color: #b51f40;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.7);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #8f3a4f;
+      margin-bottom: 2.4rem;
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+
+    /* Interactive Heart Button */
+    .heart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .heart-btn:active {
+      transform: scale(0.95);
+    }
+
+    .heart-svg {
+      width: 155px;
+      height: 155px;
+      filter: drop-shadow(0 12px 24px rgba(196, 30, 68, 0.35));
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    .heart-btn.bursting .heart-svg {
+      animation: heartPop 0.65s ease forwards;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.08); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.05); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.2); opacity: 0; }
+    }
+
+    .tap-hint {
+      margin-top: 2.2rem;
+      font-size: 0.92rem;
+      color: #9e4258;
+      font-weight: 600;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Burst particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10;
+      font-size: 1.4rem;
+      will-change: transform, opacity;
+      animation: particleBurst var(--duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--scale)) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background floating hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <main class="container">
+    <h1>Hi dear Tannu.</h1>
+    <p class="subtitle">I'm inside your heart.</p>
+
+    <button class="heart-btn" id="heartBtn" aria-label="Tap the heart to open Google Meet">
+      <svg class="heart-svg" viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b8a" />
+            <stop offset="50%" stop-color="#e0244e" />
+            <stop offset="100%" stop-color="#b51238" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#heartGrad)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+          c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+      </svg>
+    </button>
+
+    <p class="tap-hint" id="tapHint">Tap the heart to see me ♥</p>
+  </main>
+
+  <script>
+    const MEET_LINK = "https://meet.google.com/crd-twtr-keu";
+
+    // Create soft floating background hearts
+    const bgHearts = document.getElementById("bgHearts");
+    const bgSymbols = ["♥", "♡", "❤"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "bg-heart";
+      span.textContent = bgSymbols[i % bgSymbols.length];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = 14 + Math.random() * 20 + "px";
+      span.style.animationDuration = 8 + Math.random() * 10 + "s";
+      span.style.animationDelay = -Math.random() * 12 + "s";
+      bgHearts.appendChild(span);
+    }
+
+    // Burst animation + redirect on tap
+    const heartBtn = document.getElementById("heartBtn");
+    const tapHint = document.getElementById("tapHint");
+    let clicked = false;
+
+    heartBtn.addEventListener("click", () => {
+      if (clicked) return;
+      clicked = true;
+
+      heartBtn.classList.add("bursting");
+      tapHint.textContent = "Opening our movie date...";
+
+      const rect = heartBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const burstSymbols = ["❤️", "💖", "💗", "💓", "✨", "💕"];
+      const particleCount = 34;
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        p.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+
+        const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
+        const distance = 90 + Math.random() * 180;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 30;
+        const scale = 0.7 + Math.random() * 1.1;
+        const rot = (Math.random() - 0.5) * 140;
+        const duration = 0.7 + Math.random() * 0.45;
+
+        p.style.left = centerX + "px";
+        p.style.top = centerY + "px";
+        p.style.setProperty("--dx", `${dx}px`);
+        p.style.setProperty("--dy", `${dy}px`);
+        p.style.setProperty("--scale", scale);
+        p.style.setProperty("--rot", `${rot}deg`);
+        p.style.setProperty("--duration", `${duration}s`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), duration * 1000 + 100);
+      }
+
+      // Open Google Meet after the burst plays
+      setTimeout(() => {
+        window.location.href = MEET_LINK;
+      }, 850);
+    });
+  </script>
+</body>
+</html>
